@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+<title>TORRAS Woodblock</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{
+    width:240px;height:100%;background:transparent;overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    user-select:none;-webkit-user-select:none;cursor:default;
+  }
+  body{display:flex;flex-direction:column;justify-content:flex-end;}
+
+  /* ---------- 历史面板（向上展开） ---------- */
+  .panel{
+    display:none;margin:0 4px 6px;background:rgba(255,255,255,.97);
+    border:1px solid #ECE6DE;border-radius:18px;padding:14px 14px 10px;
+    box-shadow:0 18px 40px -20px rgba(50,30,10,.35);
+  }
+  .panel.open{display:block;}
+  .panel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+  .panel-head b{font-size:12px;font-weight:500;color:#17161A;letter-spacing:.02em;}
+  .panel-head span{font-size:10px;color:#A9A29A;}
+  .row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:11px;color:#6F6B66;}
+  .row .d{width:52px;font-variant-numeric:tabular-nums;color:#9A948C;}
+  .row .bar{flex:1;height:5px;background:#F4F0E9;border-radius:99px;overflow:hidden;}
+  .row .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFB169,#FF6B00);}
+  .row .v{width:44px;text-align:right;font-variant-numeric:tabular-nums;color:#17161A;}
+  .row.today .d,.row.today .v{color:#FF6B00;}
+  .panel-foot{margin-top:8px;padding-top:8px;border-top:1px solid #F4F0E9;font-size:10px;color:#B0A79C;display:flex;justify-content:space-between;}
+
+  /* ---------- 桌宠本体 ---------- */
+  .pet{
+    position:relative;height:262px;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-end;padding-bottom:6px;
+  }
+  .stack{position:relative;width:240px;height:212px;}
+
+  /* 桌面投影：随敲击一起压缩、变淡 */
+  .shadow{
+    position:absolute;left:50%;bottom:12px;width:190px;height:26px;
+    transform:translateX(-50%);transform-origin:50% 50%;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(70,66,60,.30),rgba(70,66,60,0) 70%);
+    filter:blur(6px);
+  }
+  /* 图拉斯手机壳背板（磁吸环区域） */
+  .case{
+    position:absolute;left:50%;top:6px;width:188px;
+    transform:translateX(-50%);
+    pointer-events:none;
+    filter:drop-shadow(0 14px 20px rgba(60,52,40,.22));
+  }
+  .fish{
+    position:absolute;left:50%;top:54px;width:102px;
+    transform-origin:50% 100%;
+    will-change:transform;pointer-events:none;
+    filter:drop-shadow(0 4px 6px rgba(110,72,30,.28));
+  }
+  .mallet{
+    position:absolute;right:-10px;top:133px;width:104px;
+    transform-origin:100% 50%;will-change:transform;pointer-events:none;
+    filter:drop-shadow(0 3px 5px rgba(110,72,30,.26));
+  }
+  #fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+
+  /* 手机壳上的 TORRAS 丝印 */
+  .brand{
+    position:absolute;left:50%;top:168px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:4px;
+    font-size:9.5px;font-weight:600;letter-spacing:.18em;
+    color:rgba(126,124,130,.62);pointer-events:none;
+    text-shadow:0 1px 0 rgba(255,255,255,.75);
+  }
+  .brand i{
+    display:block;width:9px;height:8px;background:rgba(126,124,130,.62);
+    clip-path:polygon(50% 0,100% 100%,64% 100%,50% 62%,36% 100%,0 100%);
+  }
+
+  .pill{
+    position:relative;margin-top:-6px;display:flex;align-items:center;gap:6px;
+    padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.94);
+    border:1px solid #EFE9E1;box-shadow:0 8px 20px -12px rgba(60,40,20,.45);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .pill:hover{transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(60,40,20,.55);}
+  .pill .n{font-size:17px;font-weight:600;color:#17161A;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  .pill .u{font-size:10px;color:#A9A29A;letter-spacing:.06em;}
+  .pill .chev{
+    width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;
+    border-top:5px solid #C9C2B8;margin-left:2px;transition:transform .2s ease;
+  }
+  .pill.open .chev{transform:rotate(180deg);}
+  .warn{
+    position:absolute;bottom:-2px;left:0;right:0;text-align:center;
+    font-size:9px;color:#C08A5E;letter-spacing:.02em;
+  }
+</style>
+</head>
+<body>
+
+<!-- 历史面板 -->
+<div class="panel" id="panel">
+  <div class="panel-head">
+    <b>最近 7 天</b>
+    <span id="period">今天 0 次</span>
+  </div>
+  <div id="histList"></div>
+  <div class="panel-foot">
+    <span id="totalText">累计 0</span>
+    <span>每天 00:00 归零</span>
+  </div>
+</div>
+
+<!-- 桌宠 -->
+<div class="pet" id="pet">
+  <div class="stack" id="stack">
+    <div class="shadow" id="shadow"></div>
+    <img class="case" id="case" src="assets/case.png" alt="">
+    <img class="fish" id="fish" src="assets/muyu.png" alt="">
+    <img class="mallet" id="mallet" src="assets/mallet.png" alt="">
+    <div class="brand"><i></i>TORRAS</div>
+    <canvas id="fx"></canvas>
+  </div>
+  <div class="pill" id="pill">
+    <span class="n" id="count">0</span>
+    <span class="u">次</span>
+    <span class="chev"></span>
+  </div>
+  <div class="warn" id="warn" style="display:none;">全局键盘监听未启用</div>
+</div>
+
+<script src="pet.js"></script>
+</body>
+</html>

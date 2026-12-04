@@ -6,6 +6,17 @@
 
 ![preview](docs/preview.gif)
 
+## 下载
+
+不装开发环境也能用，去 [Releases](https://github.com/<your-name>/torras-woodblock/releases) 下 Windows 版：
+
+| 文件 | 说明 |
+| --- | --- |
+| `Woodblock-Setup-0.1.0.exe` | 安装包，可选安装目录、建桌面/开始菜单快捷方式，约 85 MB |
+| `Woodblock-Portable-0.1.0.exe` | 免安装单文件，双击即用，约 78 MB |
+
+> 目前只打了 Windows x64，且未做代码签名，首次运行 SmartScreen 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
+
 ## 功能
 
 - **全局键盘监听**：在任何窗口打字都会计入，不需要把焦点切到它身上
@@ -94,8 +105,26 @@ src/
     index.html         240px 宽的透明窗口布局
     pet.js             动画时间轴、命中特效、计数/历史渲染、拖动判定
     assets/            case.png / muyu.png / mallet.png（透明底渲染图）
+build/icon.ico         应用图标（由 scripts/make-icon.ps1 从 muyu.png 生成）
+scripts/make-icon.ps1  生成多尺寸 ico
 docs/preview.gif       上面那张动图
 ```
+
+## 打包
+
+用的是 electron-builder（`package.json` 里的 `build` 字段）：
+
+```bash
+npm run icon          # 重新生成 build/icon.ico（改了木鱼素材才需要）
+npm run dist          # 出 NSIS 安装包 + 免安装单文件，产物在 dist/
+npm run dist:dir      # 只出免安装目录 dist/win-unpacked，调试用
+```
+
+两个坑提前说明：
+
+- **`npmRebuild: false`**：`uiohook-napi` 走 N-API 预编译，ABI 稳定，不需要为 Electron 重编。开着 rebuild 会在没装 VS Build Tools 的机器上直接失败。
+- **国内下载**：electron 和 electron-builder 的二进制都可能卡住，打包前设上镜像
+  `$env:ELECTRON_MIRROR` / `$env:ELECTRON_BUILDER_BINARIES_MIRROR="https://npmmirror.com/mirrors/electron-builder-binaries/"`。
 
 ## 开发调试
 
@@ -113,7 +142,8 @@ npx electron . --capture --pose=0,110,200   # 一次截多帧
 - [ ] 敲击音效（木鱼声 + 静音开关）
 - [ ] 快捷键手动静音 / 暂停计数
 - [ ] 周报 / 月报视图，导出 CSV
-- [ ] 打包成安装包（electron-builder）
+- [ ] 记住窗口位置
+- [ ] macOS 打包与签名
 - [ ] 木鱼皮肤切换
 
 ## License

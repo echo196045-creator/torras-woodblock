@@ -98,7 +98,7 @@ function createWindow() {
           }
           const img = await win.webContents.capturePage();
           const out = pose !== null ? `capture-${pose}.png` : 'capture.png';
-          require('fs').writeFileSync(path.join(__dirname, '..', out), img.toPNG());
+          require('fs').writeFileSync(path.join(process.cwd(), out), img.toPNG());
           console.log('[capture] saved', out);
         }
       } catch (err) {
