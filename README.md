@@ -8,7 +8,7 @@
 
 ## 下载
 
-不装开发环境也能用，去 [Releases](https://github.com/<your-name>/torras-woodblock/releases) 下 Windows 版：
+不装开发环境也能用，去 [Releases](https://github.com/echo196045-creator/torras-woodblock/releases) 下 Windows 版：
 
 | 文件 | 说明 |
 | --- | --- |
@@ -32,7 +32,7 @@
 需要 Node.js 18+（开发时用的是 22）和 Windows / macOS 桌面环境。
 
 ```bash
-git clone https://github.com/<your-name>/torras-woodblock.git
+git clone https://github.com/echo196045-creator/torras-woodblock.git
 cd torras-woodblock
 npm install
 npm start
