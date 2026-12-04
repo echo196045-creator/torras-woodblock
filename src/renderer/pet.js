@@ -31,12 +31,12 @@ fitFx();
 const DUR = 520;
 
 const animMallet = mallet.animate([
-  { transform: 'rotate(-10deg)', easing: 'cubic-bezier(.2,.9,.3,1)', offset: 0 },
-  { transform: 'rotate(3deg)',   easing: 'cubic-bezier(.4,0,.9,.3)', offset: 0.212 },
-  { transform: 'rotate(-27deg)', easing: 'cubic-bezier(.2,1.6,.4,1)', offset: 0.346 },
-  { transform: 'rotate(-13deg)', easing: 'ease-out', offset: 0.558 },
-  { transform: 'rotate(-12deg)', easing: 'ease-in-out', offset: 0.70 },
-  { transform: 'rotate(-10deg)', offset: 1 }
+  { transform: 'rotate(30deg)', easing: 'cubic-bezier(.2,.9,.3,1)', offset: 0 },
+  { transform: 'rotate(41deg)', easing: 'cubic-bezier(.4,0,.9,.3)', offset: 0.212 },
+  { transform: 'rotate(21deg)', easing: 'cubic-bezier(.2,1.6,.4,1)', offset: 0.346 },
+  { transform: 'rotate(27deg)', easing: 'ease-out', offset: 0.558 },
+  { transform: 'rotate(28deg)', easing: 'ease-in-out', offset: 0.70 },
+  { transform: 'rotate(30deg)', offset: 1 }
 ], { duration: DUR, fill: 'both' });
 
 const animFish = fish.animate([
@@ -76,8 +76,8 @@ function impactPoint() {
   const fr = fish.getBoundingClientRect();
   const sr = stack.getBoundingClientRect();
   return {
-    x: fr.left - sr.left + fr.width * 0.845,
-    y: fr.top - sr.top + fr.height * 0.235
+    x: fr.left - sr.left + fr.width * 0.94,
+    y: fr.top - sr.top + fr.height * 0.52
   };
 }
 

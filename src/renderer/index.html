@@ -40,21 +40,28 @@
 
   /* 桌面投影：随敲击一起压缩、变淡 */
   .shadow{
-    position:absolute;left:50%;bottom:22px;width:146px;height:22px;
+    position:absolute;left:50%;bottom:12px;width:190px;height:26px;
     transform:translateX(-50%);transform-origin:50% 50%;
-    background:radial-gradient(50% 50% at 50% 50%,rgba(92,58,24,.34),rgba(92,58,24,0) 70%);
-    filter:blur(4px);
+    background:radial-gradient(50% 50% at 50% 50%,rgba(70,66,60,.30),rgba(70,66,60,0) 70%);
+    filter:blur(6px);
+  }
+  /* 图拉斯手机壳背板（磁吸环区域） */
+  .case{
+    position:absolute;left:50%;top:6px;width:188px;
+    transform:translateX(-50%);
+    pointer-events:none;
+    filter:drop-shadow(0 14px 20px rgba(60,52,40,.22));
   }
   .fish{
-    position:absolute;left:50%;bottom:30px;width:150px;
-    transform:translateX(-50%);transform-origin:50% 100%;
+    position:absolute;left:50%;top:54px;width:102px;
+    transform-origin:50% 100%;
     will-change:transform;pointer-events:none;
-    filter:drop-shadow(0 8px 12px rgba(120,80,30,.18));
+    filter:drop-shadow(0 4px 6px rgba(110,72,30,.28));
   }
   .mallet{
-    position:absolute;right:-20px;top:20px;width:112px;
+    position:absolute;right:-10px;top:133px;width:104px;
     transform-origin:100% 50%;will-change:transform;pointer-events:none;
-    filter:drop-shadow(0 3px 5px rgba(120,80,30,.18));
+    filter:drop-shadow(0 3px 5px rgba(110,72,30,.26));
   }
   #fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
 
@@ -97,6 +104,7 @@
 <div class="pet" id="pet">
   <div class="stack" id="stack">
     <div class="shadow" id="shadow"></div>
+    <img class="case" id="case" src="assets/case.png" alt="">
     <img class="fish" id="fish" src="assets/muyu.png" alt="">
     <img class="mallet" id="mallet" src="assets/mallet.png" alt="">
     <canvas id="fx"></canvas>
