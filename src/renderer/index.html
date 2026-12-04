@@ -65,6 +65,19 @@
   }
   #fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
 
+  /* 手机壳上的 TORRAS 丝印 */
+  .brand{
+    position:absolute;left:50%;top:168px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:4px;
+    font-size:9.5px;font-weight:600;letter-spacing:.18em;
+    color:rgba(126,124,130,.62);pointer-events:none;
+    text-shadow:0 1px 0 rgba(255,255,255,.75);
+  }
+  .brand i{
+    display:block;width:9px;height:8px;background:rgba(126,124,130,.62);
+    clip-path:polygon(50% 0,100% 100%,64% 100%,50% 62%,36% 100%,0 100%);
+  }
+
   .pill{
     position:relative;margin-top:-6px;display:flex;align-items:center;gap:6px;
     padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.94);
@@ -107,6 +120,7 @@
     <img class="case" id="case" src="assets/case.png" alt="">
     <img class="fish" id="fish" src="assets/muyu.png" alt="">
     <img class="mallet" id="mallet" src="assets/mallet.png" alt="">
+    <div class="brand"><i></i>TORRAS</div>
     <canvas id="fx"></canvas>
   </div>
   <div class="pill" id="pill">
