@@ -1,0 +1,26 @@
+{
+  "name": "torras-woodblock",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A tiny desktop woodblock (木鱼) pet: every keystroke taps the block, counts it, and resets at midnight.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "muyu",
+    "woodblock",
+    "keystroke-counter"
+  ],
+  "author": "Echo",
+  "license": "MIT",
+  "dependencies": {
+    "uiohook-napi": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}

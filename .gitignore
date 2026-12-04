@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+counts.json
+
+# 调试产物
+capture*.png
+v-*.png
+frames/
+run.log
