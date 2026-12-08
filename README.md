@@ -12,8 +12,8 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `Woodblock-Setup-0.2.0.exe` | 安装包，可选安装目录、建桌面/开始菜单快捷方式，约 85 MB |
-| `Woodblock-Portable-0.2.0.exe` | 免安装单文件，双击即用，约 78 MB |
+| `Woodblock-Setup-0.2.1.exe` | 安装包，可选安装目录、建桌面/开始菜单快捷方式，约 85 MB |
+| `Woodblock-Portable-0.2.1.exe` | 免安装单文件，双击即用，约 78 MB |
 
 > 目前只打了 Windows x64，且未做代码签名，首次运行 SmartScreen 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可。
 

@@ -1,7 +1,8 @@
 'use strict';
 
-const { app, BrowserWindow, ipcMain, Menu, screen, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, screen, shell, nativeImage } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const store = require('./store');
 const { SKINS } = require('./skins');
 
@@ -209,15 +210,19 @@ ipcMain.on('context-menu', () => {
   const groups = ['O 系列', 'Q 系列', 'D 系列'];
   const skinMenu = groups.map((group) => ({
     label: group,
-    submenu: SKINS.filter((s) => s.group === group).map((s) => ({
-      label: s.name,
-      type: 'radio',
-      checked: s.id === currentSkin,
-      click: () => {
-        const id = store.setSkin(s.id);
-        if (win && !win.isDestroyed()) win.webContents.send('skin-changed', id);
-      }
-    }))
+    submenu: SKINS.filter((s) => s.group === group).map((s) => {
+      const iconPath = path.join(__dirname, 'renderer', 'assets', 'menu', `${s.id}.png`);
+      return {
+        label: s.name,
+        type: 'radio',
+        checked: s.id === currentSkin,
+        icon: fs.existsSync(iconPath) ? nativeImage.createFromPath(iconPath) : undefined,
+        click: () => {
+          const id = store.setSkin(s.id);
+          if (win && !win.isDestroyed()) win.webContents.send('skin-changed', id);
+        }
+      };
+    })
   }));
 
   Menu.buildFromTemplate([
