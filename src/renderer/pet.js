@@ -7,8 +7,43 @@ const stack   = document.getElementById('stack');
 const fish    = document.getElementById('fish');
 const mallet  = document.getElementById('mallet');
 const shadow  = document.getElementById('shadow');
+const caseLayer = document.getElementById('caseLayer');
+const caseImg   = document.getElementById('case');
+const brandEl   = document.querySelector('.brand');
 const fxCanvas = document.getElementById('fx');
 const c2 = fxCanvas.getContext('2d');
+
+/* ---------- 皮肤切换 ---------- */
+function isDarkHex(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) < 110;
+}
+
+function applySkin(id) {
+  const map = window.PET_SKIN_MAP || {};
+  const s = map[id] || map[window.PET_DEFAULT_SKIN] || map.default;
+  if (!s) return;
+
+  caseImg.src = `assets/skins/${s.id}.png`;
+  caseLayer.style.setProperty('--ring', s.ring || s.edge || '#C6C6CE');
+  caseLayer.style.setProperty('--edge', s.edge || '#D5D5DB');
+  caseLayer.style.setProperty('--frame', s.frame || s.edge || '#E7E1D6');
+
+  caseLayer.classList.toggle('is-q', s.support === 'qring');
+  caseLayer.classList.toggle('is-d', s.support === 'dframe');
+  caseLayer.classList.toggle('is-ice', !!s.ice);
+  caseLayer.classList.toggle('is-crystal', !!s.crystal);
+
+  const brandColor = s.brand || 'rgba(126,124,130,.62)';
+  brandEl.style.color = brandColor;
+  brandEl.querySelector('i').style.background = brandColor;
+  brandEl.style.textShadow = isDarkHex(s.shell)
+    ? '0 1px 0 rgba(0,0,0,.28)'
+    : '0 1px 0 rgba(255,255,255,.75)';
+}
 
 let W = 0, H = 0, DPR = 1;
 function fitFx() {
@@ -187,7 +222,12 @@ window.pet.onTap(({ count }) => {
   }
 });
 
-window.pet.onState((s) => applyState(s, false));
+window.pet.onState((s) => {
+  if (s && s.skin) applySkin(s.skin);
+  applyState(s, false);
+});
+
+window.pet.onSkinChanged((id) => applySkin(id));
 
 window.pet.onHistoryToggled((open) => {
   panel.classList.toggle('open', open);
@@ -195,6 +235,7 @@ window.pet.onHistoryToggled((open) => {
 });
 
 window.pet.getState().then((s) => {
+  if (s && s.skin) applySkin(s.skin);
   applyState(s, false);
   if (s.keyHookReady === false) warnEl.style.display = 'block';
 });

@@ -3,6 +3,7 @@
 const { app, BrowserWindow, ipcMain, Menu, screen, shell } = require('electron');
 const path = require('path');
 const store = require('./store');
+const { SKINS } = require('./skins');
 
 const W = 240;
 const H_PET = 268;
@@ -170,6 +171,12 @@ function scheduleMidnight() {
 ipcMain.handle('get-state', () => ({ ...store.snapshot(), keyHookReady }));
 ipcMain.handle('local-tap', () => tap('click'));
 
+ipcMain.handle('set-skin', (_e, id) => {
+  const skin = store.setSkin(id);
+  if (win && !win.isDestroyed()) win.webContents.send('skin-changed', skin);
+  return skin;
+});
+
 ipcMain.handle('toggle-history', (_e, open) => {
   historyOpen = typeof open === 'boolean' ? open : !historyOpen;
   if (win && !win.isDestroyed()) {
@@ -198,6 +205,21 @@ ipcMain.on('open-link', (_e, url) => {
    --------------------------------------------------------- */
 ipcMain.on('context-menu', () => {
   if (!win || win.isDestroyed()) return;
+  const currentSkin = store.getSkin();
+  const groups = ['O 系列', 'Q 系列', 'D 系列'];
+  const skinMenu = groups.map((group) => ({
+    label: group,
+    submenu: SKINS.filter((s) => s.group === group).map((s) => ({
+      label: s.name,
+      type: 'radio',
+      checked: s.id === currentSkin,
+      click: () => {
+        const id = store.setSkin(s.id);
+        if (win && !win.isDestroyed()) win.webContents.send('skin-changed', id);
+      }
+    }))
+  }));
+
   Menu.buildFromTemplate([
     {
       label: historyOpen ? '收起历史记录' : '查看历史记录',
@@ -209,6 +231,7 @@ ipcMain.on('context-menu', () => {
         win.webContents.send('history-toggled', historyOpen);
       }
     },
+    { label: '皮肤', submenu: skinMenu },
     { type: 'separator' },
     {
       label: '重置今日计数',
@@ -234,6 +257,8 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(() => {
     store.init(app.getPath('userData'));
+    const skinArg = process.argv.find((a) => a.startsWith('--skin='));
+    if (skinArg) store.setSkin(skinArg.split('=')[1]);
     createWindow();
     startKeyHook();
     scheduleMidnight();

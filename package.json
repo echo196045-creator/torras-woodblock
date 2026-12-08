@@ -1,6 +1,6 @@
 {
   "name": "torras-woodblock",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "A tiny desktop woodblock (木鱼) pet: every keystroke taps the block, counts it, and resets at midnight.",
   "main": "src/main.js",

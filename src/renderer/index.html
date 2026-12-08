@@ -46,12 +46,53 @@
     filter:blur(6px);
   }
   /* 图拉斯手机壳背板（磁吸环区域） */
-  .case{
-    position:absolute;left:50%;top:6px;width:188px;
+  .case-layer{
+    position:absolute;left:50%;top:6px;width:188px;aspect-ratio:380/379;
     transform:translateX(-50%);
-    pointer-events:none;
+    pointer-events:none;container-type:inline-size;
     filter:drop-shadow(0 14px 20px rgba(60,52,40,.22));
   }
+  .case{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .case-overlay{position:absolute;pointer-events:none;}
+
+  /* Q 系列：圆环底部定点小柄 */
+  .qstub{
+    display:none;left:50%;top:85.9%;width:8.6cqw;height:10.2cqw;
+    transform:translateX(-50%);border-radius:3cqw;
+    background:var(--ring,#C6C6CE);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.18);
+  }
+  /* D 系列：圆角矩形支架框（壳图已去圆环） */
+  .dframe{
+    display:none;left:10.2%;top:16.4%;width:79.6%;height:75%;
+    border:7.8cqw solid var(--frame,#E7E1D6);border-radius:15.6cqw;
+    box-shadow:0 3px 6px rgba(50,44,36,.18),
+      inset 0 2px 1px rgba(255,255,255,.45),
+      inset 0 -3px 4px rgba(0,0,0,.18);
+  }
+  /* PC 冰透壳：整体光泽与均匀细闪 */
+  .gloss{
+    display:none;inset:0;border-radius:18.75%;
+    background:
+      linear-gradient(120deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,.12) 52%,rgba(255,255,255,0) 72%),
+      radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.18),transparent 55%),
+      radial-gradient(110% 85% at 92% 100%,rgba(190,210,255,.10),transparent 62%);
+  }
+  .glitter{
+    display:none;inset:0;border-radius:18.75%;opacity:.42;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size:120px 120px;
+  }
+  .case-layer.is-q .qstub{display:block;}
+  .case-layer.is-d .dframe{display:block;}
+  .case-layer.is-ice .gloss,.case-layer.is-ice .glitter{display:block;}
+  .case-layer.is-crystal .gloss{
+    background:
+      linear-gradient(118deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 70%),
+      radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.20),transparent 55%),
+      radial-gradient(110% 85% at 92% 100%,rgba(190,210,255,.14),transparent 62%);
+  }
+  .case-layer.is-crystal .glitter{opacity:.42;}
   .fish{
     position:absolute;left:50%;top:54px;width:102px;
     transform-origin:50% 100%;
@@ -70,11 +111,11 @@
     position:absolute;left:50%;top:168px;transform:translateX(-50%);
     display:flex;align-items:center;gap:4px;
     font-size:9.5px;font-weight:600;letter-spacing:.18em;
-    color:rgba(126,124,130,.62);pointer-events:none;
+    color:var(--brand,rgba(126,124,130,.62));pointer-events:none;
     text-shadow:0 1px 0 rgba(255,255,255,.75);
   }
   .brand i{
-    display:block;width:9px;height:8px;background:rgba(126,124,130,.62);
+    display:block;width:9px;height:8px;background:var(--brand,rgba(126,124,130,.62));
     clip-path:polygon(50% 0,100% 100%,64% 100%,50% 62%,36% 100%,0 100%);
   }
 
@@ -117,7 +158,13 @@
 <div class="pet" id="pet">
   <div class="stack" id="stack">
     <div class="shadow" id="shadow"></div>
-    <img class="case" id="case" src="assets/case.png" alt="">
+    <div class="case-layer" id="caseLayer">
+      <img class="case" id="case" src="assets/skins/default.png" alt="">
+      <div class="case-overlay qstub"></div>
+      <div class="case-overlay dframe"></div>
+      <div class="case-overlay gloss"></div>
+      <div class="case-overlay glitter"></div>
+    </div>
     <img class="fish" id="fish" src="assets/muyu.png" alt="">
     <img class="mallet" id="mallet" src="assets/mallet.png" alt="">
     <div class="brand"><i></i>TORRAS</div>
@@ -131,6 +178,7 @@
   <div class="warn" id="warn" style="display:none;">全局键盘监听未启用</div>
 </div>
 
+<script src="../skins.js"></script>
 <script src="pet.js"></script>
 </body>
 </html>

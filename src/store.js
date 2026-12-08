@@ -8,9 +8,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const { DEFAULT_SKIN, SKIN_MAP } = require('./skins');
 
 let file = null;
-let data = { records: {} };
+let data = { records: {}, settings: { skin: DEFAULT_SKIN } };
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -28,9 +29,13 @@ function load() {
   try {
     const raw = fs.readFileSync(file, 'utf8');
     const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === 'object' && parsed.records) data = parsed;
+    if (parsed && typeof parsed === 'object') {
+      data.records = parsed.records && typeof parsed.records === 'object' ? parsed.records : {};
+      data.settings = Object.assign({ skin: DEFAULT_SKIN }, parsed.settings || {});
+      if (!SKIN_MAP[data.settings.skin]) data.settings.skin = DEFAULT_SKIN;
+    }
   } catch {
-    data = { records: {} }; // 首次启动或文件损坏，从空开始
+    data = { records: {}, settings: { skin: DEFAULT_SKIN } }; // 首次启动或文件损坏，从空开始
   }
 }
 
@@ -77,14 +82,28 @@ function resetToday() {
   save();
 }
 
+/** 当前皮肤 id */
+function getSkin() {
+  return data.settings.skin || DEFAULT_SKIN;
+}
+
+/** 切换皮肤（非法 id 忽略），返回最终生效的 id */
+function setSkin(id) {
+  if (!SKIN_MAP[id]) return getSkin();
+  data.settings.skin = id;
+  save();
+  return id;
+}
+
 /** 供渲染进程使用的一份快照 */
 function snapshot() {
   return {
     day: dayKey(),
     today: today(),
     total: total(),
-    history: history(7)
+    history: history(7),
+    skin: getSkin()
   };
 }
 
-module.exports = { init, dayKey, today, inc, history, total, resetToday, snapshot };
+module.exports = { init, dayKey, today, inc, history, total, resetToday, snapshot, getSkin, setSkin };
